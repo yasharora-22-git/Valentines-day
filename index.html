@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine Muskan?</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #fad0c4);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+    text-align: center;
+    overflow: hidden;
+    color: white;
+    padding: 20px;
+}
+
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+h1 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    margin: 20px;
+    transition: 0.3s ease;
+}
+
+img {
+    width: min(300px, 80%);
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+#buttonContainer {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+button {
+    padding: 14px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#yesBtn {
+    background: white;
+    color: #ff4e8c;
+}
+
+#noBtn {
+    background: #222;
+    color: white;
+    position: relative;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#resultImage {
+    display: none;
+    margin-top: 20px;
+    width: min(320px, 85%);
+    border-radius: 25px;
+}
+
+.heart {
+    position: absolute;
+    font-size: 22px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-50px); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<img id="firstImage" src="cute-image.gif">
+<h1 id="mainText">Will you be my Valentine? 💖</h1>
+
+<div id="buttonContainer">
+    <button id="yesBtn">YES 💕</button>
+    <button id="noBtn">NO 😢</button>
+</div>
+
+<img id="resultImage" src="yes-image.gif">
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const resultImage = document.getElementById("resultImage");
+const mainText = document.getElementById("mainText");
+const firstImage = document.getElementById("firstImage");
+
+let moveCount = 0;
+let yesScale = 1;
+
+const messages = [
+    "Are you sure Muskan? 🥺",
+    "Wait wait wait… what are you doing? 😳",
+    "You don’t want my heart? 💔",
+    "Think carefully missy 👀",
+    "That’s your final answer?? 😭",
+    "I will cry. Publicly.",
+    "Stop playing and press YES 😌",
+    "This is getting suspicious",
+    "I will get you a G-Wagon 💕",
+    "Okay now you're just being dramatic"
+];
+
+function moveButton() {
+    // Make NO absolute after first move
+    noBtn.style.position = "absolute";
+
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+
+    mainText.innerText = messages[moveCount % messages.length];
+    moveCount++;
+
+    // Grow YES slightly
+    yesScale += 0.08;
+    yesBtn.style.transform = `scale(${yesScale})`;
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+yesBtn.addEventListener("click", () => {
+    mainText.innerText = "YAYYY 😍 I KNEW YOU WOULD SAY YES!!!";
+
+    firstImage.style.display = "none";
+    resultImage.style.display = "block";
+
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+
+    createHearts();
+});
+
+function createHearts() {
+    for(let i=0; i<60; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
